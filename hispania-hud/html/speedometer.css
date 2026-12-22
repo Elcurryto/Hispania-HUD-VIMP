@@ -1,0 +1,84 @@
+@font-face { font-family: 'Barlow Condensed'; font-weight: 900; font-style: italic; src: url('fonts/BarlowCondensed-BlackItalic.ttf'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/BarlowCondensed-SemiBold.ttf'); }
+
+:root { --accent: #ffc400; --rojo: #c60b1e; --sand: #fff3e4; --mist: #a99f96; --night: #12060a; --scale: 1; }
+html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+
+.dash {
+  position: fixed;
+  width: 340px; height: 262px;
+  transform: scale(var(--scale));
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--sand);
+  transition: opacity 0.25s ease, translate 0.25s ease;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
+}
+.dash[hidden] { display: none !important; opacity: 0; pointer-events: none; }
+.dash.bottom-right { right: var(--ox); bottom: var(--oy); transform-origin: bottom right; }
+.dash.bottom-left { left: var(--ox); bottom: var(--oy); transform-origin: bottom left; }
+.dash.bottom-center { left: calc(50% - 170px); bottom: var(--oy); transform-origin: bottom center; }
+
+/* Velocidad: unidad pequeña arriba, cifra grande con los ceros a la izquierda apagados */
+.units { position: absolute; left: 4px; top: 0; font: 600 28px/1 'Barlow Condensed', sans-serif; color: var(--mist); letter-spacing: 0.02em; }
+.speed {
+  position: absolute; left: 0; top: 22px;
+  font: 600 100px/1 'Barlow Condensed', sans-serif; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.speed .z { color: rgba(255, 243, 228, 0.28); }
+
+.rpmtxt { position: absolute; right: 4px; top: 44px; text-align: right; line-height: 1; }
+.rpmtxt b { display: block; font: 600 34px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.rpmtxt small { font: 600 13px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; color: var(--mist); }
+
+/* Lineas de motor (gualda) y chasis (naranja): suben hacia la derecha como en el cuadro de mandos */
+.lines { position: absolute; left: 0; top: 92px; width: 340px; height: 60px; overflow: visible; }
+.ltrack, .lfill { fill: none; stroke-width: 8; stroke-linecap: round; }
+.ltrack { stroke: rgba(255, 243, 228, 0.14); }
+.lfill { stroke-dasharray: 100 100; transition: stroke 0.3s; filter: drop-shadow(0 0 6px currentColor); }
+#lEng { stroke: var(--accent); color: var(--accent); }
+#lBody { stroke: #ff4a14; color: #ff4a14; }
+
+/* Revoluciones: catorce barras */
+.bars { position: absolute; left: 0; right: 0; top: 158px; height: 46px; display: flex; gap: 6px; }
+.bars i { flex: 1; border-radius: 4px; background: rgba(255, 243, 228, 0.16); transition: background 0.08s, box-shadow 0.08s; }
+.bars i.g { background: #9be21a; box-shadow: 0 0 10px rgba(155, 226, 26, 0.75); }
+.bars i.y { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.bars i.r { background: #ff2a3d; box-shadow: 0 0 12px #ff2a3d; }
+.bars.flash i { animation: flash 0.16s steps(2) infinite; }
+@keyframes flash { 50% { background: rgba(255, 243, 228, 0.16); box-shadow: none; } }
+
+/* Fichas: marcha, motor, chasis y matricula */
+.tiles { position: absolute; left: 0; right: 0; top: 214px; height: 46px; display: flex; align-items: center; gap: 8px; }
+.tile {
+  width: 46px; height: 46px; border-radius: 8px; box-sizing: border-box;
+  background: rgba(255, 243, 228, 0.08);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255, 243, 228, 0.82);
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.tile svg { width: 30px; height: 24px; fill: currentColor; }
+.tile.warn { color: #ff2a3d; background: rgba(255, 42, 61, 0.16); box-shadow: 0 0 12px rgba(255, 42, 61, 0.45); }
+.tile.gear { width: 54px; font: 900 italic 34px/1 'Barlow Condensed', sans-serif; }
+.tile.gear.shift { color: var(--accent); background: rgba(255, 196, 0, 0.16); box-shadow: 0 0 14px var(--accent); }
+.tile.gear.rev { color: #ff8a1f; }
+
+/* Matricula europea: banda azul con la E y el texto sobre fondo blanco roto */
+.plate {
+  margin-left: auto;
+  display: flex; align-items: stretch; height: 30px;
+  border-radius: 5px; overflow: hidden; border: 2px solid #1a0a0e;
+  background: #f4efe6; color: #15110e;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.plate[hidden] { display: none; }
+.plate .eu {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 20px; background: #0b3d91; color: #fff;
+  font: 600 11px/1 'Barlow Condensed', sans-serif;
+}
+.plate .eu i { font-style: normal; font-size: 8px; color: #ffd23f; margin-bottom: 1px; }
+.plate .txt {
+  padding: 0 12px 0 10px; display: flex; align-items: center;
+  font: 900 italic 21px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em;
+}

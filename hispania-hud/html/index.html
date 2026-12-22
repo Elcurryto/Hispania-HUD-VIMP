@@ -1,0 +1,76 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hispania RP HUD</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="speedometer.css"><link rel="stylesheet" href="vipshop.css"></head><body>
+<div id="hud" class="hud hidden"></div>
+
+<div id="topInfo" aria-label="Información del servidor y personaje">
+  <div class="serverloc">HISPANIA <b>RP</b><small>ROLEPLAY</small></div>
+  <div class="clockBlock"><div id="clock">--:--</div><small id="date">--/--/----</small></div>
+  <div class="playerMoney">
+    <div class="playerLine"><span class="name" id="name">Personaje sin cargar</span><span class="chip">ID <b id="pid">0</b></span><span class="chip" id="charchip" hidden>PJ <b id="cid">0</b></span></div>
+    <div class="moneyLine"><span>Efectivo <b class="v cashValue" id="cash">$0</b></span><span>Banco <b class="v bankValue" id="bank">$0</b></span></div>
+  </div>
+</div>
+<div id="chatPanel" aria-label="Chat de Hispania"><div id="chatOpenHint">PULSA <b>T</b> PARA ABRIR EL CHAT</div><div class="chatHeader"><span class="chatStatus"></span><b>HISPANIA <i>CHAT</i></b><small>ROLEPLAY • COMUNICACIÓN</small></div><div id="chatLines" aria-live="polite"></div><div id="chatSuggest" hidden></div><div id="chatInputWrap"><span class="inputPrompt">›</span><input id="chatInput" maxlength="240" spellcheck="false" placeholder="Escribe un mensaje..." autocomplete="off"><button class="sendhint" id="chatSendButton" type="button" aria-label="Enviar mensaje">➤</button></div><div class="chatCommands"><button type="button" class="cmd me" data-command="/me ">ME</button><button type="button" class="cmd do" data-command="/do ">DO</button><button type="button" class="cmd ooc" data-command="/ooc ">OOC</button><button type="button" class="cmd help" data-command="/ayuda">AYUDA</button><small>Mensaje normal = TWT global</small></div></div>
+<div id="notifyStack"></div>
+<div id="locationPanel"><div class="mic">◉ <small>VOZ</small></div><div><b>◎ Localización</b><small id="locationName">Hispania RP</small><small id="streetName">Ciudad</small></div></div>
+<div id="rightVitals"><div class="mini red">♥<small id="vHealth">100%</small></div><div class="mini blue">♦<small id="vThirst">100%</small></div><div class="mini lime">✚<small id="vFood">100%</small></div><div class="mini gold">⌁<small id="vStamina">100%</small></div><div class="mini purple">▣<small id="vArmor">0%</small></div></div>
+
+<div id="dash" class="dash" hidden>
+  <div class="units" id="units">km/h</div>
+  <div class="speed" id="speed"><span class="z">000</span></div>
+  <div class="rpmtxt"><b id="rpmnum">0.0</b><small>RPM ×1000</small></div>
+
+  <svg class="lines" viewBox="0 0 340 60" aria-hidden="true">
+    <g id="gEng">
+      <path class="ltrack" d="M 4 36 H 118 C 158 36 158 8 198 8 H 336"/>
+      <path id="lEng" class="lfill" pathLength="100" d="M 4 36 H 118 C 158 36 158 8 198 8 H 336"/>
+    </g>
+    <g id="gBody">
+      <path class="ltrack" d="M 4 50 H 118 C 158 50 158 22 198 22 H 336"/>
+      <path id="lBody" class="lfill" pathLength="100" d="M 4 50 H 118 C 158 50 158 22 198 22 H 336"/>
+    </g>
+  </svg>
+
+  <div class="bars" id="leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="tiles">
+    <div class="tile gear" id="gearTile" title="Marcha"><span id="gear">N</span></div>
+    <div class="tile" id="engTile" title="Motor">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 9h3v3h2V8h3V5h7v3h4l2 2v2h3v6h-3v1l-2 2H11l-3-3V17H6v3H3z"/></svg>
+    </div>
+    <div class="tile" id="bodyTile" title="Chasis">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 15l2.2-5.4C6.7 8.5 7.7 8 8.8 8h11.4c1 0 1.9.5 2.5 1.3L25 13l3 1.2V19h-2.2a3.3 3.3 0 0 1-6.6 0h-8.4a3.3 3.3 0 0 1-6.6 0H4zm5.2-4.4L8 14h6v-3.4zm6.8 0V14h6.2l-2-2.8a1 1 0 0 0-.8-.4z"/></svg>
+    </div>
+    <div class="plate" id="plateBox"><span class="eu"><i>★</i>E</span><span class="txt" id="plate">HISPANIA</span></div>
+  </div>
+</div>
+
+
+<div id="hudSettings" class="settings" hidden>
+  <div class="settingsBox">
+    <header><div><b>HISPANIA RP</b><small>CONFIGURACION DEL HUD</small></div><button id="settingsClose" type="button">×</button></header>
+    <div class="settingsGrid">
+      <label><input type="checkbox" data-visible="brand" checked> Logo</label>
+      <label><input type="checkbox" data-visible="topInfo" checked> Hora y servidor</label>
+      <label><input type="checkbox" data-visible="topInfo" checked> Cabecera, personaje y dinero</label>
+      <label><input type="checkbox" data-visible="rightVitals" checked> Indicadores</label>
+      <label><input type="checkbox" data-visible="locationPanel" checked> Localizacion y voz</label>
+      <label><input type="checkbox" data-visible="chatPanel" checked> Chat</label>
+      <label><input type="checkbox" data-visible="notifyStack" checked> Notificaciones</label>
+      <label><input type="checkbox" data-visible="dash" checked> Velocimetro</label>
+    </div>
+    <div class="colorGrid">
+      <label>Vida <input type="color" data-color="--health" value="#ee515b"></label>
+      <label>Sed <input type="color" data-color="--thirst" value="#4d9aff"></label>
+      <label>Hambre <input type="color" data-color="--food" value="#9edb55"></label>
+      <label>Resistencia <input type="color" data-color="--stamina" value="#edbd3c"></label>
+      <label>Chaleco <input type="color" data-color="--armor" value="#a46cf4"></label>
+      <label>Dinero <input type="color" data-color="--cash" value="#9be28f"></label>
+      <label>Banco <input type="color" data-color="--bank" value="#8ab4ff"></label>
+      <label>Acento <input type="color" data-color="--accent-ui" value="#d5a33b"></label>
+    </div>
+    <footer><button id="settingsReset" type="button">Restablecer</button><small>Los cambios se guardan automaticamente.</small></footer>
+  </div>
+</div>
+
+
+<script src="script.js"></script><script src="app.js"></script><script src="vipshop.js"></script><script src="console.js"></script></body></html>

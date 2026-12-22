@@ -1,0 +1,355 @@
+/* hispania-hud: ajusta posicion y colores desde estas variables */
+:root {
+  --vitals-x: 50%;          /* posicion horizontal del grupo de indicadores */
+  --vitals-bottom: 26px;    /* distancia al borde inferior */
+  --card-top: 28px;         /* tarjeta de personaje y dinero */
+  --card-right: 28px;
+
+  --glass: rgba(18, 30, 42, .70);
+  --edge: rgba(255, 255, 255, .10);
+  --bone: #eef1ec;
+  --muted: #9fb0bd;
+
+  --health: #ff6b6b;
+  --focus: #a78bfa;
+  --thirst: #4cc9f0;
+  --food: #f5a524;
+  --cash: #9be28f;
+  --bank: #8ab4ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.hud { position: fixed; inset: 0; pointer-events: none; transition: opacity .25s ease; }
+.hud.hidden { opacity: 0; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Indicadores ---------- */
+.vitals {
+  position: fixed;
+  left: var(--vitals-x);
+  bottom: var(--vitals-bottom);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.gauge {
+  --c: var(--bone);
+  position: relative;
+  width: 54px;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gauge.health { --c: var(--health); }
+.gauge.focus  { --c: var(--focus); }
+.gauge.thirst { --c: var(--thirst); }
+.gauge.food   { --c: var(--food); }
+
+.gauge .ring {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: 0 0 0 1px var(--edge);
+  transform: rotate(-90deg);
+}
+.gauge .track { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 3.2; }
+.gauge .fill {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .35s ease;
+}
+.gauge .icon {
+  position: absolute;
+  top: 15px;
+  left: 17px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gauge .val {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+
+.gauge.low .fill { animation: low 1s ease-in-out infinite; }
+@keyframes low { 50% { opacity: .3; } }
+
+/* ---------- Tarjeta personaje + dinero ---------- */
+.card {
+  position: fixed;
+  top: var(--card-top);
+  right: var(--card-right);
+  width: 236px;
+  padding: 11px 14px 12px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--bank);
+  border-radius: 4px 12px 4px 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+
+.card header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 9px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+}
+.name {
+  max-width: 100%;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips { display: flex; gap: 5px; flex: none; }
+.chip {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 7px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+}
+.chip b { color: var(--bone); font-weight: 700; }
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+.row .k { font-size: 12px; color: var(--muted); }
+.row .v { font-size: 20px; font-weight: 700; transition: color .2s ease; }
+.row.cash .v { color: var(--cash); }
+.row.bank .v { color: var(--bank); }
+.row .v.up   { color: #d9ffd3; }
+.row .v.down { color: #ffb4b4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge.low .fill { animation: none; }
+  .gauge .fill, .hud { transition: none; }
+}
+
+/* HISPANIA RP — composición inspirada en la referencia del usuario */
+#brand{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;color:#f5eee2;font-weight:900;font-size:17px;letter-spacing:4px;text-shadow:0 2px 8px #000;white-space:nowrap}#brand b{color:#e4a52d}#brand small{display:block;text-align:center;font-size:7px;letter-spacing:5px;color:#c7cbd0;margin-top:1px}
+#topInfo{position:fixed;right:28px;top:22px;display:flex;align-items:flex-start;gap:20px;text-align:right;color:#f3f5f7;text-shadow:0 1px 5px #000;font-weight:700}#topInfo small{display:block;font-size:9px;color:#aab8c5;font-weight:500}#clock{font-size:16px}#clock small{font-size:9px}.servermark{font-size:13px}.serverloc{font-size:15px;line-height:1.05}.serverloc b{color:#6aa7f9;font-size:10px}
+.card{top:82px;right:28px;width:210px;padding:7px 10px;background:rgba(9,17,26,.42);border:1px solid rgba(255,255,255,.10);border-left:2px solid #4389e9;border-radius:4px}.card header{gap:3px;padding-bottom:4px;margin-bottom:4px}.name{font-size:12px}.row .k{font-size:10px}.row .v{font-size:15px}
+.vitals{left:auto;right:24px;bottom:235px;transform:none;display:flex;flex-direction:column;gap:7px}.gauge{width:38px;height:42px}.gauge .ring{width:34px;height:34px}.gauge .icon{top:9px;left:10px;width:18px;height:18px}.gauge .val{font-size:9px;margin-top:1px}
+#rightVitals{position:fixed;right:24px;top:38%;display:flex;flex-direction:column;gap:9px;pointer-events:none}.mini{width:31px;height:31px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;background:rgba(8,15,24,.42);font-size:15px;text-shadow:0 1px 4px #000}.mini small{font-size:8px;color:#fff;position:absolute;margin-top:43px}.mini.red{color:#ee515b}.mini.blue{color:#4d9aff}.mini.lime{color:#9edb55}.mini.gold{color:#edbd3c}.mini.purple{color:#a46cf4}
+#chatPanel{position:fixed;left:28px;top:30px;width:420px;max-width:34vw;color:#f3f5f7;text-shadow:0 1px 3px #000;pointer-events:none}#chatLines{display:flex;flex-direction:column;gap:3px;max-height:215px;overflow:hidden}.chatline{display:flex;align-items:baseline;gap:7px;padding:3px 6px;background:rgba(7,13,20,.43);font-size:12px;line-height:1.25}.chatline .tag{min-width:35px;text-align:center;padding:2px 4px;background:rgba(255,255,255,.14);font-size:10px}.chatline strong{font-size:11px;color:#d4dce6}.chatline.me .tag{color:#64a5ff}.chatline.do .tag{color:#f6d04e}.chatline.try .tag{color:#f69b42}.chatline.system .tag{color:#e3b24d}#chatInputWrap{display:none;margin-top:13px;height:34px;background:rgba(5,12,20,.75);border:1px solid rgba(255,255,255,.12);align-items:center;padding:0 10px}#chatPanel.open{pointer-events:auto}#chatPanel.open #chatInputWrap{display:flex}#chatInput{width:100%;border:0;outline:0;background:transparent;color:#fff;font:12px inherit}#chatInput::placeholder{color:#b9c0c8}.sendhint{color:#65a5ff;font-size:18px;border:0;background:transparent;cursor:pointer;padding:0 2px}.chatCommands{display:none;gap:6px;margin-top:7px;font-size:10px}#chatPanel.open .chatCommands{display:flex}.chatCommands span{padding:3px 7px;border-radius:2px;color:#101820;font-weight:800}.chatCommands .me{background:#559bff}.chatCommands .do{background:#f3d04f}.chatCommands .try{background:#f39a44}.chatCommands small{color:#aeb8c3;padding:3px 4px}
+#notifyStack{position:fixed;left:28px;top:42%;width:315px;display:flex;flex-direction:column;gap:9px;pointer-events:none}.notification{padding:11px 13px;background:rgba(12,22,34,.72);border:1px solid rgba(93,157,255,.42);border-radius:8px;color:#eaf1f8;font-size:11px;box-shadow:0 5px 18px #0005}.notification:before{content:'NOTIFICACIÓN';display:block;color:#68a4ff;font-size:16px;font-weight:800;margin-bottom:3px}
+#locationPanel{position:fixed;left:28px;bottom:30px;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(7,15,24,.36);border-left:2px solid #4f9bff;color:#e9f1fb;text-shadow:0 1px 3px #000;font-size:12px}#locationPanel b{display:block;color:#6aa8ff}#locationPanel small{display:block;font-size:10px;color:#d5dce4}.mic{font-size:19px;color:#aeb9c4;border-right:1px solid #ffffff30;padding-right:10px}.mic small{font-size:8px}
+.dash.bottom-right{right:25px!important;bottom:24px!important}
+
+/* V2: una sola columna de estados; evita duplicar los anillos y los mini iconos. */
+.vitals{display:none!important}
+#topInfo .servermark{display:none!important}
+#rightVitals{top:38%;right:24px;gap:14px}
+#rightVitals .mini{position:relative;width:30px;height:30px}
+#rightVitals .mini small{position:absolute;top:31px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
+#rightVitals .mini.gold{color:var(--stamina,#edbd3c)}
+#rightVitals .mini.purple{color:var(--armor,#a46cf4)}
+#rightVitals .mini.blue{color:var(--thirst,#4d9aff)}
+#rightVitals .mini.lime{color:var(--food,#9edb55)}
+#rightVitals .mini.red{color:var(--health,#ee515b)}
+#hudSettings{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.58);pointer-events:auto;font-family:inherit}
+#hudSettings[hidden]{display:none}
+.settingsBox{width:min(560px,92vw);padding:22px;background:rgba(10,15,23,.97);border:1px solid rgba(213,163,59,.55);border-radius:12px;box-shadow:0 20px 70px #000b;color:#f5f2ea}
+.settingsBox header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.settingsBox header b{letter-spacing:3px;color:#e3b24d}.settingsBox header small{display:block;color:#9da9b7;font-size:9px;letter-spacing:2px;margin-top:3px}
+.settingsBox button{cursor:pointer;border:1px solid #ffffff25;background:#ffffff10;color:#fff;border-radius:6px;padding:7px 12px}
+#settingsClose{font-size:23px;line-height:1;padding:3px 10px}
+.settingsGrid,.colorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.settingsGrid{padding-bottom:17px;border-bottom:1px solid #ffffff20}
+.settingsGrid label,.colorGrid label{display:flex;align-items:center;gap:9px;font-size:12px;color:#dce3eb}
+.settingsGrid input{accent-color:#d5a33b}
+.colorGrid{padding:17px 0}.colorGrid label{justify-content:space-between}.colorGrid input{width:42px;height:25px;border:0;background:transparent;padding:0;cursor:pointer}
+.settingsBox footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.settingsBox footer small{font-size:10px;color:#9da9b7}
+body.settings-open #hud{filter:blur(2px)}
+
+body.hud-off #brand,body.hud-off #topInfo,body.hud-off .card,body.hud-off #rightVitals,body.hud-off #locationPanel,body.hud-off #chatPanel,body.hud-off #notifyStack{display:none!important}
+.settingsBox .settingsGrid label{cursor:pointer}
+.settingsBox input[type=checkbox]{width:14px;height:14px}
+.card{border-left-color:var(--accent-ui,#4389e9)}
+
+/* V2: una sola columna de estados; evita duplicar los anillos y los mini iconos. */
+.vitals{display:none!important}
+#topInfo .servermark{display:none!important}
+#rightVitals{top:38%;right:24px;gap:14px}
+#rightVitals .mini{position:relative;width:30px;height:30px}
+#rightVitals .mini small{position:absolute;top:31px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
+#rightVitals .mini.gold{color:var(--stamina,#edbd3c)}
+#rightVitals .mini.purple{color:var(--armor,#a46cf4)}
+#rightVitals .mini.blue{color:var(--thirst,#4d9aff)}
+#rightVitals .mini.lime{color:var(--food,#9edb55)}
+#rightVitals .mini.red{color:var(--health,#ee515b)}
+#hudSettings{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.58);pointer-events:auto;font-family:inherit}
+#hudSettings[hidden]{display:none}
+.settingsBox{width:min(560px,92vw);padding:22px;background:rgba(10,15,23,.97);border:1px solid rgba(213,163,59,.55);border-radius:12px;box-shadow:0 20px 70px #000b;color:#f5f2ea}
+.settingsBox header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.settingsBox header b{letter-spacing:3px;color:#e3b24d}.settingsBox header small{display:block;color:#9da9b7;font-size:9px;letter-spacing:2px;margin-top:3px}
+.settingsBox button{cursor:pointer;border:1px solid #ffffff25;background:#ffffff10;color:#fff;border-radius:6px;padding:7px 12px}
+#settingsClose{font-size:23px;line-height:1;padding:3px 10px}
+.settingsGrid,.colorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.settingsGrid{padding-bottom:17px;border-bottom:1px solid #ffffff20}
+.settingsGrid label,.colorGrid label{display:flex;align-items:center;gap:9px;font-size:12px;color:#dce3eb}
+.settingsGrid input{accent-color:#d5a33b}
+.colorGrid{padding:17px 0}.colorGrid label{justify-content:space-between}.colorGrid input{width:42px;height:25px;border:0;background:transparent;padding:0;cursor:pointer}
+.settingsBox footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.settingsBox footer small{font-size:10px;color:#9da9b7}
+body.settings-open #hud{filter:blur(2px)}
+
+
+/* V4: cabecera integrada, sin tarjeta oscura independiente. */
+#topInfo{position:fixed;top:17px;right:26px;z-index:25;display:flex;align-items:flex-start;gap:18px;text-align:right;color:#f5f6f8;text-shadow:0 2px 6px #000;background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+#topInfo .serverloc{font-size:15px;letter-spacing:2px;line-height:1.05;white-space:nowrap}
+#topInfo .serverloc b{color:#d5a33b;font-size:15px}
+#topInfo .serverloc small{display:block;color:#cbd2dc;font-size:7px;letter-spacing:4px;margin-top:3px}
+#topInfo .clockBlock{min-width:58px;text-align:right}
+#topInfo #clock{font-size:16px;font-weight:800;line-height:1.1}
+#topInfo #date{display:block;font-size:9px;color:#c0c8d3}
+#topInfo .playerMoney{min-width:190px;text-align:right;display:flex;flex-direction:column;gap:5px}
+#topInfo .playerLine,.moneyLine{display:flex;justify-content:flex-end;align-items:center;gap:7px}
+#topInfo .name{max-width:160px;font-size:12px;color:#fff}
+#topInfo .chip{font-size:9px;padding:1px 5px;background:transparent;border-color:#ffffff30}
+#topInfo .moneyLine{gap:13px;font-size:10px;color:#d4dbe4}
+#topInfo .moneyLine span{display:flex;gap:5px;align-items:baseline}
+#topInfo .moneyLine .cashValue{color:var(--cash,#9be28f);font-size:13px}
+#topInfo .moneyLine .bankValue{color:var(--bank,#8ab4ff);font-size:13px}
+#locationPanel{left:28px;bottom:30px;transition:left .18s ease,bottom .18s ease}
+body.in-vehicle #locationPanel{left:320px;bottom:30px}
+body.in-vehicle #dash{display:block}
+body:not(.in-vehicle) #dash{display:none!important}
+#hud.hidden{display:none!important}
+@media(max-width:900px){#topInfo{right:12px;gap:9px}#topInfo .playerMoney{min-width:145px}#topInfo .name{max-width:110px}body.in-vehicle #locationPanel{left:245px}}
+
+
+/* HISPANIA CHAT — interfaz glass/neón inspirada en las referencias */
+#chatPanel{
+  position:fixed;left:28px;top:28px;width:440px;max-width:min(38vw,440px);
+  color:#ecfbff;text-shadow:0 1px 5px #02070c;
+  pointer-events:none;z-index:80;
+  padding:13px 14px 12px;
+  border:1px solid rgba(43,239,231,.42);
+  border-left:2px solid #20e8df;border-bottom:2px solid #e8329b;
+  border-radius:19px 30px 18px 30px;
+  background:linear-gradient(135deg,rgba(5,18,31,.88),rgba(8,24,39,.68) 58%,rgba(27,10,35,.76));
+  box-shadow:0 0 22px rgba(0,231,220,.13),inset 0 0 24px rgba(34,207,218,.055);
+  backdrop-filter:blur(10px);
+}
+#chatPanel:before{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.055);
+  border-radius:15px 25px 14px 25px;pointer-events:none;
+}
+#chatPanel.open{pointer-events:auto;box-shadow:0 0 25px rgba(0,231,220,.2),0 0 35px rgba(232,50,155,.09),inset 0 0 24px rgba(34,207,218,.07)}
+.chatHeader{position:relative;display:flex;align-items:center;gap:8px;padding:1px 4px 10px;margin-bottom:8px;border-bottom:1px solid rgba(84,231,237,.18)}
+.chatHeader b{font-size:12px;letter-spacing:2px;color:#5af5ed;font-weight:900}
+.chatHeader b i{font-style:normal;color:#ef5ab3}
+.chatHeader small{margin-left:auto;font-size:8px;letter-spacing:1.2px;color:#8daebc}
+.chatStatus{width:7px;height:7px;border-radius:50%;background:#39f6d2;box-shadow:0 0 9px #39f6d2}
+#chatLines{position:relative;display:flex;flex-direction:column;gap:6px;max-height:250px;overflow-y:auto;overflow-x:hidden;padding:1px 3px 4px;scrollbar-width:thin;scrollbar-color:rgba(48,222,221,.4) transparent}
+.chatline{
+  display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;
+  align-items:center;column-gap:8px;row-gap:2px;padding:7px 9px;
+  border:1px solid rgba(139,215,230,.16);border-left:2px solid var(--chat-color,#46d9df);
+  border-radius:9px 16px 9px 16px;
+  background:linear-gradient(100deg,rgba(25,49,65,.72),rgba(14,26,42,.66));
+  font-size:11px;line-height:1.3;overflow-wrap:anywhere;
+}
+.chatline .tag{grid-column:1;grid-row:1 / span 2;min-width:0;text-align:center;padding:5px 3px;border-radius:5px;background:color-mix(in srgb,var(--chat-color,#46d9df) 18%,transparent);color:var(--chat-color,#46d9df);font-size:9px;font-weight:900;letter-spacing:.7px}
+.chatline strong{grid-column:2;grid-row:1;color:#eafaff;font-size:10px;font-weight:800}
+.chatline span:not(.tag){grid-column:2;grid-row:2;color:#d4e5ed;font-size:10px}
+.chatline.me{--chat-color:#69aaff}.chatline.do{--chat-color:#f6d65e}.chatline.ooc{--chat-color:#62e8e3}
+.chatline.twt{--chat-color:#50baff}.chatline.anon{--chat-color:#d48cff}
+.chatline.system{--chat-color:#f3b84e}.chatline.ems{--chat-color:#ff6e9d}
+#chatInputWrap{
+  position:relative;display:none;align-items:center;gap:8px;height:39px;margin-top:10px;padding:0 9px;
+  border:1px solid rgba(63,234,228,.48);border-radius:8px 15px 8px 15px;
+  background:rgba(2,10,19,.78);box-shadow:0 0 13px rgba(32,232,223,.09)
+}
+#chatPanel.open #chatInputWrap{display:flex}
+.inputPrompt{color:#51f1e7;font-size:19px;font-weight:900}
+#chatInput{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:#f5fdff;font:12px "Segoe UI",sans-serif;user-select:text}
+#chatInput::placeholder{color:#7995a4}
+.sendhint{color:#53f3e8;font-size:20px;border:0;background:transparent;cursor:pointer;padding:0 4px;text-shadow:0 0 10px #27dcd5}
+.chatCommands{position:relative;display:none;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
+#chatPanel.open .chatCommands{display:flex}
+.chatCommands .cmd{border:1px solid currentColor;border-radius:6px 11px 6px 11px;padding:5px 9px;background:rgba(255,255,255,.045);font:900 9px "Segoe UI",sans-serif;letter-spacing:.8px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.chatCommands .cmd:hover{background:rgba(255,255,255,.12);box-shadow:0 0 12px currentColor}
+.chatCommands .me{color:#69aaff}.chatCommands .do{color:#f6d65e}.chatCommands .ooc{color:#62e8e3}.chatCommands .help{color:#e78cff}
+.chatCommands small{flex-basis:100%;padding:2px 1px;color:#87a4b2;font-size:9px}
+@media(max-width:900px){#chatPanel{max-width:calc(100vw - 32px);left:16px;top:16px;width:420px}}
+
+
+/* CHAT EN DOS ESTADOS: vista compacta durante el juego y panel glass al pulsar T */
+#chatPanel:not(.open){
+  width:390px;max-width:min(36vw,390px);padding:0;left:22px;top:18px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;
+  pointer-events:none;
+}
+#chatPanel:not(.open):before{display:none}
+#chatPanel:not(.open) #chatOpenHint{
+  display:block;margin:0 0 5px 2px;color:rgba(225,235,241,.76);
+  font:700 9px/1.2 "Segoe UI",sans-serif;letter-spacing:1.15px;text-shadow:0 1px 3px #000;
+}
+#chatOpenHint b{color:#55eee5;text-shadow:0 0 8px rgba(48,235,226,.7)}
+#chatPanel.open #chatOpenHint{display:none}
+#chatPanel:not(.open) .chatHeader{display:none}
+#chatPanel:not(.open) #chatLines{max-height:142px;gap:3px;padding:0 2px 2px;overflow:hidden}
+#chatPanel:not(.open) .chatline{
+  display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:6px;row-gap:1px;padding:4px 7px;border:1px solid rgba(210,222,230,.12);
+  border-left:2px solid var(--chat-color,#46d9df);border-radius:4px 9px 4px 9px;
+  background:rgba(62,70,78,.36);backdrop-filter:blur(3px);box-shadow:none;
+}
+#chatPanel:not(.open) .chatline .tag{padding:3px 2px;font-size:8px;background:rgba(15,22,29,.28)}
+#chatPanel:not(.open) .chatline strong{font-size:9px;color:#f0f3f5}
+#chatPanel:not(.open) .chatline span:not(.tag){font-size:9px;color:rgba(235,240,244,.91)}
+#chatPanel:not(.open) #chatInputWrap,#chatPanel:not(.open) .chatCommands{display:none!important}
+#chatPanel.open{width:440px;max-width:min(38vw,440px);left:28px;top:28px;padding:13px 14px 12px}
+#chatPanel.open:before{display:block}
+@media(max-width:900px){
+  #chatPanel:not(.open){left:12px;top:12px;max-width:calc(100vw - 24px);width:390px}
+  #chatPanel.open{left:16px;top:16px;max-width:calc(100vw - 32px);width:420px}
+}
+
+/* Hispania Voice: estados del indicador de micro */
+.mic { transition: color .12s ease, filter .12s ease, text-shadow .12s ease; }
+.mic.talking { color: #43e58b !important; text-shadow: 0 0 9px rgba(67,229,139,.75); }
+.mic.voice-offline { color: #e2a04b !important; }
+
+/* consola del chat */
+#chatSuggest{max-height:170px;overflow-y:auto;margin-top:6px;border:1px solid rgba(84,231,237,.25);border-radius:8px;background:rgba(8,14,20,.94);font-size:11px}
+#chatSuggest[hidden],#chatPanel:not(.open) #chatSuggest{display:none}
+#chatSuggest div{display:flex;gap:10px;padding:5px 9px;cursor:pointer}
+#chatSuggest div.on,#chatSuggest div:hover{background:rgba(72,230,235,.18)}
+#chatSuggest b{color:#5af5ed}#chatSuggest span{color:#9fb6c4}
+.chatline span:not(.tag){overflow-wrap:anywhere;user-select:text}
+.chatline.info{--chat-color:#ffc400}.chatline.error{--chat-color:#ff5563}.chatline.ok{--chat-color:#6fe08a}.chatline.cmd{--chat-color:#a9bac6}
