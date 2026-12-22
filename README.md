@@ -1,7 +1,16 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/94cf6474-3e6b-4acf-a893-bf08deff0bf7" />
 
 
-https://medal.tv/games/grand-theft-auto-vi/clips/1BR5tKas56mpATywnEv?invite=cr-MSxQYmosMzkxMjEyMzYy
+
+
+
+
+https://github.com/user-attachments/assets/8d9dae64-a419-4de6-aaaf-50e88aec19f2
+
+
+
+
+
 Características
 
 Chat
